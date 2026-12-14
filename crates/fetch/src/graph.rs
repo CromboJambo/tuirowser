@@ -128,7 +128,10 @@ impl GraphBackend {
     /// Fetch the `value` array of a collection path.
     async fn fetch_collection(&self, path: &str) -> Result<Vec<Value>> {
         let v = self.fetch_json(path).await?;
-        Ok(v.get("value").and_then(Value::as_array).cloned().unwrap_or_default())
+        Ok(v.get("value")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default())
     }
 
     /// Render the user's chats as a markdown list.
@@ -162,9 +165,7 @@ impl GraphBackend {
             return Ok(md);
         }
         for m in &messages {
-            let author = m["from"]["user"]["displayName"]
-                .as_str()
-                .unwrap_or("?");
+            let author = m["from"]["user"]["displayName"].as_str().unwrap_or("?");
             let ts = m["createdDateTime"].as_str().unwrap_or("");
             let body = m["body"]["content"]
                 .as_str()
