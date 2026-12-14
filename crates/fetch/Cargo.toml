@@ -11,6 +11,10 @@ default = []
 # Enable Obscura browser backend via JSON-RPC over HTTP.
 # Requires an external `obscura mcp --http` server to be running.
 obscura = []
+# Enable the Microsoft Graph API backend (Teams chats/messages/meetings/
+# transcripts fetched as JSON and rendered to markdown). Dependency-light:
+# uses the crate's existing reqwest + serde_json; no generated SDK needed.
+graph = []
 
 [dependencies]
 reqwest.workspace = true
